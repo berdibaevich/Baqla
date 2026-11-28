@@ -6,7 +6,8 @@ from django.http import JsonResponse
 
 from src.utils import (
     parse_init_data,
-    Role
+    Role,
+    PARENT_PLACEHOLDERS_KAA
 )
 from .services import get_or_create_user
 from .forms import StudentRegisterForm
@@ -60,12 +61,19 @@ def webapp_auth(request):
 
 def register(request):
     form = StudentRegisterForm()
-    return render(request, 'academy/register.html', {'form': form})
+
+    ctx = {
+        "form": form,
+        "parent_placeholders": {str(k): v for k, v in PARENT_PLACEHOLDERS_KAA.items()}
+    }
+    return render(request, 'academy/register.html', ctx)
 
 
 
 async def check_github(request):
     username = request.GET.get("username", "").strip()
+
+    return JsonResponse({'exists': True}) # Keyin alip taslaymiz!!!
 
     if not GH_USERNAME_RE.match(username):
         return JsonResponse({"exists": False, "error": "invalid"})

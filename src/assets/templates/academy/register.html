@@ -42,6 +42,8 @@
     </div>
     {{ form.errors }}
   </form>
+
+  {{ parent_placeholders|json_script:"parent-placeholders" }}
 {% endblock %}
 
 

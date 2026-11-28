@@ -31,15 +31,17 @@
     ghStatus.textContent = "Tekserilmekte...";
     ghStatus.className = "";
 
-    let exists = false;
+    let exists = false, unavailable = false;
     try {
       const r = await fetch(`/webapp/check-github/?username=${encodeURIComponent(ghInput.value.trim())}`);
+      unavailable = r.status === 502;
       exists = (await r.json()).exists;
-    } catch (e) {}
+      console.log(`GitHub Exists? ${exists}`)
+    } catch (e) { unavailable = true; }
 
     ghLoader.hidden = true;
     ghNext.disabled = false;
-    ghStatus.textContent = exists ? "OK" : "Tabilmadi";
+    ghStatus.textContent = unavailable ? "GitHub juwap bermedi, qayta uriniń" : exists ? "OK" : "Tabilmadi";
     ghStatus.className = exists ? "ok" : "bad";
     return exists;
   }
@@ -55,6 +57,19 @@
   form.querySelectorAll(".back").forEach((btn) =>
     btn.addEventListener("click", () => show(cur - 1))
   );
+
+  
+  const relSelect = document.getElementById("id_relationship");
+  const parentName = document.getElementById("id_parent_name");
+  const placeholders = JSON.parse(
+    document.getElementById("parent-placeholders").textContent
+  );
+
+  function updateParentPlaceholder() {
+    parentName.placeholder = placeholders[relSelect.value] || "";
+  }
+  relSelect.addEventListener("change", updateParentPlaceholder);
+  updateParentPlaceholder();
 
   show(0);
 })();
