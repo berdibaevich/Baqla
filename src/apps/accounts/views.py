@@ -69,6 +69,15 @@ def register_page(request):
     return render(request, 'academy/register.html', ctx)
 
 
+@webapp_access(statuses=[Status.PENDING])
+def pending_page(request):
+    return render(request, 'academy/pending.html')
+
+
+@webapp_access(statuses=[Status.REJECTED])
+def rejected_page(request):
+    return render(request, 'academy/rejected.html')
+
 
 async def check_github(request):
     username = request.GET.get("username", "").strip()
