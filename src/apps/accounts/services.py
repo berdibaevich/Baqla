@@ -22,7 +22,7 @@ DEFAULT_URL = "/webapp/register/"
 
 
 def get_redirect_url(user) -> str:
-    if user.user != Status.APPROVED:
+    if user.status != Status.APPROVED:
         return STATUS_REDIRECTS.get(user.status, DEFAULT_URL)
     return ROLE_REDIRECTS.get(user.role, DEFAULT_URL)
 
