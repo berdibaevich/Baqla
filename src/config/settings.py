@@ -17,6 +17,10 @@ DEBUG = env("DEBUG")
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=[])
 SUPERUSER_TELEGRAM_ID = env.int("SUPERUSER_TELEGRAM_ID")
 
+CSRF_COOKIE_SAMESITE = "None" # For Django forms
+CSRF_COOKIE_SECURE = True     # For Django forms
+
+
 WEBHOOK_HOST = env("WEBHOOK_HOST")
 BOT_TOKEN = env("BOT_TOKEN")
 WEBHOOK_PATH = f"webhook/{BOT_TOKEN}/"
@@ -50,7 +54,7 @@ MIDDLEWARE = [
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
-    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    #'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
 ROOT_URLCONF = 'src.config.urls'
@@ -114,3 +118,18 @@ STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'assets/static'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        "LOCATION": f"redis://:{REDIS_PASSWORD}@{REDIS_HOST}:{REDIS_PORT}/1",
+    }
+}
+
+SESSION_ENGINE = "django.contrib.sessions.backends.cached_db"
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 7
+SESSION_SAVE_EVERY_REQUEST = True
+SESSION_COOKIE_SECURE = True
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = "None" 
