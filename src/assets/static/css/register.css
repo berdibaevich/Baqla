@@ -50,6 +50,12 @@
   line-height: 1.2;
 }
 
+.form-errors {
+  background: #fdecea; color: #b42318;
+  border-radius: 8px; padding: 10px 12px;
+  margin: 10px 0; font-size: 14px;
+}
+
 @keyframes slide {
   0%   { left: -40%; }
   100% { left: 100%; }

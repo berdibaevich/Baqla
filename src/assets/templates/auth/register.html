@@ -10,6 +10,19 @@
     <span id="progress-label"></span>
   </div>
 
+  {% if form.errors %}
+    <div class="form-errors">
+      {% for field in form %}
+        {% for error in field.errors %}
+          <div>{{ field.label }}: {{ error }}</div>
+        {% endfor %}
+      {% endfor %}
+      {% for error in form.non_field_errors %}
+        <div>{{ error }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
   <form id="student-reg" method="post">
     {% csrf_token %}
 
@@ -38,7 +51,6 @@
       <button type="button" class="back berdime-btn">Artqa</button>
       <button type="submit" class="berdime-send-btn">Jiberiw</button>
     </div>
-    {{ form.errors }}
   </form>
 
   {{ parent_placeholders|json_script:"parent-placeholders" }}
