@@ -8,9 +8,10 @@ from src.utils import (
     RELATIONSHIP_LABELS_KAA
 )
 
-from src.apps.academy.models import TelegramGroup
+from src.apps.academy.models import TelegramGroup, Student
 
-PHONE_RE = re.compile(r"^\+998\d{9}$")
+
+NAME_PART_RE = re.compile(r"[^\W\d_]+(?:['’`ʻ-][^\W\d_]+)*")
 
 
 class StudentRegisterForm(forms.Form):
@@ -46,10 +47,38 @@ class StudentRegisterForm(forms.Form):
         if any(len(p) < 4 for p in parts):
             raise forms.ValidationError("Hárbir sóz keminde 4 háripten ibarat bolsin.")
 
-        if not all(re.fullmatch(r"[^\W\d_]+(?:['’`ʻ-][^\W\d_]+)*", p) for p in parts):
+        if not all(NAME_PART_RE.fullmatch(p) for p in parts):
             raise forms.ValidationError("At hám familiyada sanlar hám belgiler bolmawi kerek.")
         
         return name.title()
+
+
+    def clean_github_username(self):
+        u = self.cleaned_data["github_username"].strip().lstrip("@").lower()
+        if not u:
+            raise forms.ValidationError("GitHub username kirgiziń.")
+        if Student.objects.filter(github_username=u).exists():
+            raise forms.ValidationError("GitHub username bánt.")
+        return u
+
+
+    def clean_parent_name(self):
+        name = " ".join(self.cleaned_data['parent_name'].split())
+        if len(name) < 3:
+            raise forms.ValidationError("Ata-ana ati júdá qisqa.")
+
+        if not all(NAME_PART_RE.fullmatch(ch) for ch in name):
+            raise forms.ValidationError("Ata-ana atinda san hám belgiler bolmawi kerek.")
+        return name.title()
+
+
+    def clean_parent_phone(self):
+        digits = re.sub(r"\D", "", self.cleaned_data["parent_phone"])
+        if len(digits) == 9:
+            digits = "998" + digits
+        if not re.fullmatch(r"998\d{9}", digits):
+            raise forms.ValidationError("Telefon nomeri +998XXXXXXXXX kórinisinde bolsin.")
+        return "+" + digits
     
 
     def clean(self):
