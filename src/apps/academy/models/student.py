@@ -29,7 +29,7 @@ class Student(BaseModel):
     # GitHub profile
     github_username = models.CharField(
         _("GitHub Username"),
-        max_length=100, 
+        max_length=39, 
         unique=True
         )
     github_avatar_url = models.URLField(_("Avatar URL"), blank=True)
