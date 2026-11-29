@@ -14,7 +14,7 @@ class Role(models.TextChoices):
     MENTOR = 'MENTOR', _('Mentor')
     STUDENT = 'STUDENT', _('Student')
     PARENT = 'PARENT', _('Parent')
-    PENDING = 'PENDING', _('Pending / Unverified')
+    USER = 'USER', _('User')
 
 
 
@@ -34,10 +34,11 @@ class TimeSlot(models.TextChoices):
 
 
 class Status(models.TextChoices):
-    PENDING = 'pending', _('Pending')
+    NEW = 'NEW', _('New') 
+    PENDING = 'pending', _('Pending (Unverified)')
     APPROVED = 'approved', _('Approved')
     REJECTED = 'rejected', _('Rejected')
-    DROPPED_OUT = 'dropped_out', _('Dropped Out') # Kurstan shıqqanlar (Qoyǵanlar)
+    # DROPPED_OUT = 'dropped_out', _('Dropped Out') # Kurstan shıqqanlar (Qoyǵanlar)
 
 
 
