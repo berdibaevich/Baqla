@@ -17,6 +17,7 @@ class UserBaseManager(BaseUserManager):
         other_fields.setdefault("is_superuser", True)
         other_fields.setdefault("is_verified", True)
         other_fields.setdefault("role", Role.ADMIN)
+        other_fields.setdefault("status", Status.APPROVED)
 
         if not phone_number:
             raise ValueError("Failed: Phone number is required")
