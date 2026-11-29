@@ -14,6 +14,7 @@ from .aredis import get_async_redis_client
 from .telegram import (
     parse_init_data
 )
+from .decorators import webapp_access
 
 __all__ = (
     "Gender",
@@ -26,5 +27,6 @@ __all__ = (
     "parse_init_data",
     "DAY_LABELS_KAA",
     "RELATIONSHIP_LABELS_KAA",
-    "PARENT_PLACEHOLDERS_KAA"
+    "PARENT_PLACEHOLDERS_KAA",
+    "webapp_access"
 )

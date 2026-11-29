@@ -7,7 +7,9 @@ from django.http import JsonResponse
 
 from src.utils import (
     parse_init_data,
-    PARENT_PLACEHOLDERS_KAA
+    PARENT_PLACEHOLDERS_KAA,
+    webapp_access,
+    Status
 )
 from .services import get_or_create_user, get_redirect_url
 from .forms import StudentRegisterForm
@@ -27,7 +29,6 @@ def webapp_auth(request):
     if request.user.is_authenticated and request.user.is_active:
         return JsonResponse({'redirect': get_redirect_url(request.user)})
 
-    print("WEBAPP AUTH")
     try:
         body = json.loads(request.body)
         init_data = body.get("initData", "")
@@ -50,7 +51,7 @@ def webapp_auth(request):
     return JsonResponse({"redirect": get_redirect_url(user)})
 
 
-
+@webapp_access(statuses=[Status.NEW])
 def register_page(request):
 
     if request.method == "POST":
