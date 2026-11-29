@@ -2,7 +2,7 @@ import re
 import json
 from django.shortcuts import render
 from django.views.decorators.csrf import csrf_exempt
-from django.views.decorators.csrf import ensure_csrf_cookie
+from django.contrib.auth import login
 from django.http import JsonResponse
 
 from src.utils import (
@@ -24,6 +24,10 @@ def webapp_auth(request):
     if request.method != "POST":
         return JsonResponse({"error": "Failed: Method not allowed."}, status=405)
 
+    if request.user.is_authenticated and request.user.is_active:
+        return JsonResponse({'redirect': get_redirect_url(request.user)})
+
+    print("WEBAPP AUTH")
     try:
         body = json.loads(request.body)
         init_data = body.get("initData", "")
@@ -42,7 +46,7 @@ def webapp_auth(request):
     if not user.is_active:
         return JsonResponse({"error": "blocked"}, status=403)
 
-    # Redirect
+    login(request, user, backend="django.contrib.auth.backends.ModelBackend")
     return JsonResponse({"redirect": get_redirect_url(user)})
 
 
