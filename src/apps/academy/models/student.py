@@ -2,9 +2,7 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 from .base import BaseModel
-from src.utils import Gender, Status
-
-
+from src.utils import Gender
 
 
 class Student(BaseModel):
@@ -26,13 +24,6 @@ class Student(BaseModel):
         max_length=10,
         choices=Gender.choices,
         default=Gender.NOT_SET
-    )
-
-    status = models.CharField(
-        _("Status"),
-        max_length=15, 
-        choices=Status.choices,
-        default=Status.PENDING
     )
 
     # GitHub profile
