@@ -7,7 +7,7 @@ from django.db import models
 from django.conf import settings
 from django.utils.translation import gettext_lazy as _
 
-from ...utils import Role
+from ...utils import Role, Status
 
 
 class UserBaseManager(BaseUserManager):
@@ -44,7 +44,14 @@ class UserBase(AbstractBaseUser, PermissionsMixin):
         _("Role"),
         max_length=15,
         choices=Role.choices,
-        default=Role.PENDING
+        default=Role.USER
+    )
+
+    status = models.CharField(
+        _("Status"),
+        max_length=15, 
+        choices=Status.choices,
+        default=Status.NEW
     )
     
     # STATUS OF USER
