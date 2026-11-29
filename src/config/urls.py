@@ -6,7 +6,7 @@ from django.urls import path, include
 from src.apps.bot import webhook
 from src.apps.accounts.views import (
     webapp_auth, 
-    register,
+    register_page,
     check_github
 )
 
@@ -15,7 +15,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path(settings.WEBHOOK_PATH, webhook.telegram, name="tg_webhook"),
     path('webapp/auth/', webapp_auth, name='webapp_auth'),
-    path('webapp/register/', register, name='register'),
+    path('webapp/register/', register_page, name='register'),
     path('webapp/check-github/', check_github, name='check_github'),
 
     path("", include("src.apps.academy.urls"), name="academy"),

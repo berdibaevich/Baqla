@@ -2,25 +2,18 @@ import re
 import json
 from django.shortcuts import render
 from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.csrf import ensure_csrf_cookie
 from django.http import JsonResponse
 
 from src.utils import (
     parse_init_data,
-    Role,
     PARENT_PLACEHOLDERS_KAA
 )
-from .services import get_or_create_user
+from .services import get_or_create_user, get_redirect_url
 from .forms import StudentRegisterForm
 
 from src.integrations import github_service, GitHubError
 
-
-
-ROLE_REDIRECTS = {
-    Role.STUDENT: "/webapp/student/",
-    Role.PARENT: "/webapp/parent/",
-    Role.MENTOR: "/webapp/mentor/"
-}
 
 GH_USERNAME_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$")
 
@@ -50,17 +43,19 @@ def webapp_auth(request):
         return JsonResponse({"error": "blocked"}, status=403)
 
     # Redirect
-    if is_new or not user.is_verified:
-        redirect_url = "/webapp/register/"
+    return JsonResponse({"redirect": get_redirect_url(user)})
+
+
+
+def register_page(request):
+
+    if request.method == "POST":
+        form = StudentRegisterForm(request.POST)
+        if form.is_valid():
+            pass
+        print("REGISTER VIEW")
     else:
-        redirect_url = ROLE_REDIRECTS.get(user.role, "/webapp/register/")
-    print("redirect_url: ", redirect_url)
-    return JsonResponse({"redirect": redirect_url})
-
-
-
-def register(request):
-    form = StudentRegisterForm()
+        form = StudentRegisterForm()
 
     ctx = {
         "form": form,
