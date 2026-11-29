@@ -1,6 +1,30 @@
 from django.utils import timezone
 
+from src.utils import Role, Status
 # from .models import TelegramGroup
+
+
+ROLE_REDIRECTS = {
+    Role.STUDENT: "/webapp/student/",
+    Role.PARENT: "/webapp/parent/",
+    Role.MENTOR: "/webapp/mentor/"
+}
+
+
+STATUS_REDIRECTS = {
+    Status.NEW: "/webapp/register/",
+    Status.PENDING: "/webapp/pending/",
+    Status.REJECTED: "/webapp/rejected/",
+}
+
+
+DEFAULT_URL = "/webapp/register/"
+
+
+def get_redirect_url(user) -> str:
+    if user.user != Status.APPROVED:
+        return STATUS_REDIRECTS.get(user.status, DEFAULT_URL)
+    return ROLE_REDIRECTS.get(user.role, DEFAULT_URL)
 
 
 
