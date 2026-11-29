@@ -5,9 +5,9 @@ from src.utils import Role, Status
 
 
 ROLE_REDIRECTS = {
-    Role.STUDENT: "/webapp/student/",
-    Role.PARENT: "/webapp/parent/",
-    Role.MENTOR: "/webapp/mentor/"
+    Role.STUDENT: "/student/",
+    Role.PARENT: "/parent/",
+    Role.MENTOR: "/mentor/"
 }
 
 
