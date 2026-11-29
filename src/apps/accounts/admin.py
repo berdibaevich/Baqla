@@ -11,12 +11,13 @@ class UserBaseAdmin(admin.ModelAdmin):
         'telegram_id', 
         'full_name', 
         'phone_number',
-        'role', 
+        'role',
+        'status',
         'is_active', 
         'is_verified',
         'last_login'
     )
 
-    list_editable = ('is_active', 'is_verified', 'role')
+    list_editable = ('is_active', 'is_verified', 'role', 'status')
     search_fields = ('telegram_id', 'phone_number')
-    list_filter = ('role', 'is_active', 'is_verified')
+    list_filter = ('role', 'status', 'is_active', 'is_verified')
