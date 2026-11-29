@@ -66,17 +66,17 @@ def register_page(request):
         "form": form,
         "parent_placeholders": {str(k): v for k, v in PARENT_PLACEHOLDERS_KAA.items()}
     }
-    return render(request, 'academy/register.html', ctx)
+    return render(request, 'auth/register.html', ctx)
 
 
 @webapp_access(statuses=[Status.PENDING])
 def pending_page(request):
-    return render(request, 'academy/pending.html')
+    return render(request, 'auth/pending.html')
 
 
 @webapp_access(statuses=[Status.REJECTED])
 def rejected_page(request):
-    return render(request, 'academy/rejected.html')
+    return render(request, 'auth/rejected.html')
 
 
 async def check_github(request):
