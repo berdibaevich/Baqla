@@ -20,8 +20,8 @@ class TelegramGroup(BaseModel):
 
     class Meta:
         db_table = 'telegram_group'
-        verbose_name = _("Telegram Group")
-        verbose_name_plural = _("Telegram Groups")
+        verbose_name = _("Group")
+        verbose_name_plural = _("Groups")
 
         constraints = [
             UniqueConstraint(
