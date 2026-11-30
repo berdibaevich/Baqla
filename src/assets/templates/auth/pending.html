@@ -1,6 +1,23 @@
 {% extends 'base.html' %}
 
 {% block content %}
-    <h2>Dizimnen óttińiz!</h2>
-    <p>Akkauntińiz mentor tastiyiqlawin kútip tur. Tastiyiqlanǵannan soń, Telegram arqali xabar beremiz.</p>
+    {% if parent_connected %}
+        <h2>Dizimnen óttińiz!</h2>
+        <p>Ata-anańiz qosildi. Mentor tastiyiqlawin kútiń.</p>
+    {% else %}
+        <h2>Ata-anańizdi mirát etiń</h2>
+        <p>Ata-anańiz mirát etilmese, <b>tastiyiqlanbaydi</b>.</p>
+        
+        {% if share_url %}
+            <button class="btn btn-primary w-100"
+                    onclick="Telegram.WebApp.openTelegramLink('{{ share_url|escapejs }}')">
+                Ata-anamdi mirát etiw
+            </button>
+        {% else %}
+            <form action="post" action="{% url 'invite_renew' %}">
+                {% csrf_token %}
+                <button class="btn btn-primary w-100">Jańa silteme aliw</button>
+            </form>
+        {% endif %}
+    {% endif %}
 {% endblock %}
