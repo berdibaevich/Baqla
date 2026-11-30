@@ -15,6 +15,9 @@ NAME_PART_RE = re.compile(r"[^\W\d_]+(?:['’`ʻ-][^\W\d_]+)*")
 
 
 class StudentRegisterForm(forms.Form):
+    ERR_GROUP_FULL = "Bul topar tolǵan, basqa waqitti tańlań."
+    ERR_GITHUB_TAKEN = "GitHub username bánt."
+
     days = forms.ChoiceField(
         label="Sabaq kúnleri", 
         choices=[(k, DAY_LABELS_KAA[k]) for k in DayType.values],
@@ -58,7 +61,7 @@ class StudentRegisterForm(forms.Form):
         if not u:
             raise forms.ValidationError("GitHub username kirgiziń.")
         if Student.objects.filter(github_username=u).exists():
-            raise forms.ValidationError("GitHub username bánt.")
+            raise forms.ValidationError(self.ERR_GITHUB_TAKEN)
         return u
 
 
@@ -89,7 +92,7 @@ class StudentRegisterForm(forms.Form):
             if not group:
                 self.add_error("time", "Bul kún hám waqitta topar joq.")
             elif group.is_full:
-                self.add_error("time", "Bul topar tolǵan, basqa waqitti tańlań.")
+                self.add_error("time", self.ERR_GROUP_FULL)
             else:
                 cleaned['group'] = group
         return cleaned
