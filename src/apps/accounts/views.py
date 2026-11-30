@@ -21,7 +21,9 @@ from src.integrations import github_service, GitHubError
 from .forms import StudentRegisterForm
 from .services import (
     get_or_create_user, 
-    get_redirect_url
+    get_redirect_url,
+    get_parent_invite,
+    build_share_url
 )
 
 GH_USERNAME_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$")
@@ -106,7 +108,14 @@ def register_page(request):
 
 @webapp_access(statuses=[Status.PENDING])
 def pending_page(request):
-    return render(request, 'auth/pending.html')
+    invite = get_parent_invite(request.user)
+    connected = bool(invite and invite.used_at)
+
+    return render(request, 'auth/pending.html', {
+        "parent_connected": connected,
+        "invite_expired": bool(invite and not connected and not invite.is_valid),
+        "share_url": build_share_url(invite) if invite and invite.is_valid else None
+    })
 
 
 @webapp_access(statuses=[Status.REJECTED])
