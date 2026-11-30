@@ -14,7 +14,7 @@
                 Ata-anamdi mirát etiw
             </button>
         {% else %}
-            <form action="post" action="{% url 'invite_renew' %}">
+            <form method="post" action="{% url 'invite_renew' %}">
                 {% csrf_token %}
                 <button class="btn btn-primary w-100">Jańa silteme aliw</button>
             </form>
