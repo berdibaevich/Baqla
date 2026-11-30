@@ -5,6 +5,7 @@ from .choices import (
     TimeSlot,
     Status,
     RelationshipType,
+    InviteType,
     DAY_LABELS_KAA,
     RELATIONSHIP_LABELS_KAA,
     PARENT_PLACEHOLDERS_KAA
@@ -28,5 +29,6 @@ __all__ = (
     "DAY_LABELS_KAA",
     "RELATIONSHIP_LABELS_KAA",
     "PARENT_PLACEHOLDERS_KAA",
-    "webapp_access"
+    "webapp_access",
+    "InviteType"
 )
