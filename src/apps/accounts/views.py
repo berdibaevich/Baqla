@@ -1,6 +1,7 @@
 import re
 import json
-from django.shortcuts import render
+from django.db import transaction, IntegrityError
+from django.shortcuts import render, redirect
 from django.views.decorators.csrf import csrf_exempt
 from django.contrib.auth import login
 from django.http import JsonResponse
@@ -9,13 +10,19 @@ from src.utils import (
     parse_init_data,
     PARENT_PLACEHOLDERS_KAA,
     webapp_access,
-    Status
+    Status,
+    Role,
+    InviteType
 )
-from .services import get_or_create_user, get_redirect_url
-from .forms import StudentRegisterForm
 
+from src.apps.academy.models import Student, Invite
 from src.integrations import github_service, GitHubError
 
+from .forms import StudentRegisterForm
+from .services import (
+    get_or_create_user, 
+    get_redirect_url
+)
 
 GH_USERNAME_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$")
 
@@ -57,8 +64,36 @@ def register_page(request):
     if request.method == "POST":
         form = StudentRegisterForm(request.POST)
         if form.is_valid():
-            pass
-        print("REGISTER VIEW")
+            data = form.cleaned_data
+            user = request.user
+            try:
+                with transaction.atomic():
+                    user.full_name = data['full_name']
+                    user.role = Role.STUDENT
+                    user.status = Status.PENDING
+                    user.save(update_fields=["full_name", "role", "status"])
+
+                    Student.objects.create(
+                        user = user,
+                        group = data['group'],
+                        github_username = data['github_username']
+                    )
+
+                    Invite.objects.create(
+                        type=InviteType.PARENT,
+                        created_by=user,
+                        payload={
+                            "relationship_type": data["relationship"],
+                            "parent_name": data["parent_name"],
+                            "parent_phone": data["parent_phone"]
+                        } 
+                    )
+
+
+            except IntegrityError:
+                form.add_error("github_username", StudentRegisterForm.ERR_GITHUB_TAKEN)
+            else:
+                return redirect("pending")
     else:
         form = StudentRegisterForm()
 
