@@ -1,6 +1,9 @@
+from urllib.parse import urlencode
 from django.utils import timezone
+from django.conf import settings
 
-from src.utils import Role, Status
+from src.utils import Role, Status, InviteType
+from src.apps.academy.models import Invite
 # from .models import TelegramGroup
 
 
@@ -19,6 +22,23 @@ STATUS_REDIRECTS = {
 
 
 DEFAULT_URL = "/webapp/register/"
+
+
+def build_share_url(invite) -> str:
+    link = f"https://t.me/{settings.BOT_USERNAME}?start=invite_{invite.token}"
+    return "https://t.me/share/url?" + urlencode({
+        "url": link,
+        "text": "Perzentińiz dizimnen ótti. Tastiyiqlaw ushin joqaridaǵi silteme arqali botqa kiriń.",
+    })
+
+
+def get_parent_invite(user):
+    return (Invite.objects
+            .filter(created_by=user, type=InviteType.PARENT)
+            .order_by("-created_at")
+            .first())
+
+
 
 
 def get_redirect_url(user) -> str:
