@@ -7,10 +7,15 @@ from src.utils import RelationshipType
 
 
 class Parent(BaseModel):
-    user = models.OneToOneField(
+    user = models.ForeignKey(
         'accounts.UserBase',
         on_delete=models.CASCADE,
-        related_name='parent_profile'
+        related_name='parent_links'
+    )
+    student = models.ForeignKey(
+        'academy.Student',
+        on_delete=models.CASCADE,
+        related_name='parents'
     )
     relationship_type = models.CharField(
         _('Relationship Type'),
@@ -18,17 +23,16 @@ class Parent(BaseModel):
         choices=RelationshipType.choices,
         default=RelationshipType.MOTHER
     )
-    student = models.ForeignKey(
-        'academy.Student',
-        on_delete=models.CASCADE,
-        related_name='parents'
-    )
 
 
     class Meta:
         db_table = 'parents'
         verbose_name = 'Parent'
         verbose_name_plural = 'Parents'
+
+        constraints = [
+            models.UniqueConstraint(fields=['user', 'student'], name='unique_parent_student')
+        ]
 
 
     def __str__(self):
