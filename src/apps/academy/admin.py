@@ -3,7 +3,8 @@ from django.utils.translation import gettext_lazy as _
 from .models import (
     TelegramGroup,
     Invite,
-    Student
+    Student,
+    Parent
 )
 
 @admin.register(Student)
@@ -27,3 +28,8 @@ class InviteAdmin(admin.ModelAdmin):
     def short_token(self, obj):
         return f"{obj.token[:10]}..."
 
+
+
+@admin.register(Parent)
+class ParentAdmin(admin.ModelAdmin):
+    list_display = ('id', 'user', 'student', 'relationship_type', 'created_at')
