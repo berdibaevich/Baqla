@@ -17,6 +17,7 @@ from src.utils import (
 
 from src.apps.academy.models import Student, Invite
 from src.integrations import github_service, GitHubError
+from src.apps.academy.notifications import notify_mentor_new_student
 
 from .forms import StudentRegisterForm
 from .services import (
@@ -75,7 +76,7 @@ def register_page(request):
                     user.status = Status.PENDING
                     user.save(update_fields=["full_name", "role", "status"])
 
-                    Student.objects.create(
+                    student = Student.objects.create(
                         user = user,
                         group = data['group'],
                         github_username = data['github_username']
@@ -89,6 +90,10 @@ def register_page(request):
                             "parent_name": data["parent_name"],
                             "parent_phone": data["parent_phone"]
                         } 
+                    )
+
+                    transaction.on_commit(
+                        lambda: notify_mentor_new_student(student=student, data=data)
                     )
 
 
