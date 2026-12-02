@@ -16,6 +16,7 @@ from .telegram import (
     parse_init_data
 )
 from .decorators import webapp_access
+from .notifications import send_telegram
 
 __all__ = (
     "Gender",
@@ -30,5 +31,6 @@ __all__ = (
     "RELATIONSHIP_LABELS_KAA",
     "PARENT_PLACEHOLDERS_KAA",
     "webapp_access",
-    "InviteType"
+    "InviteType",
+    "send_telegram"
 )
