@@ -2,6 +2,58 @@
 
 {% block student_content %}
 
-    <h1>Student</h1>
+<section class="profile">
+
+    <div class="profile__head">
+        <div class="profile__avatar">A</div>
+        <div>
+            <h2 class="profile__name">Aliyev Jasur</h2>
+            <a class="profile__github" href="https://github.com/jasur-dev" target="_blank" rel="noopener">
+                GitHub: @jasur-dev
+            </a>
+        </div>
+    </div>
+
+    <div class="total">
+        <div class="total__label">Uliwma ball</div>
+        <div class="total__value">305</div>
+    </div>
+
+    <div class="scores">
+
+        <div class="score">
+            <div class="score__row">
+                <div class="score__title">Homework</div>
+                <div class="score__value">85 <span>/ 100</span></div>
+            </div>
+            <div class="score__bar"><div class="score__fill" style="width: 85%"></div></div>
+        </div>
+
+        <div class="score">
+            <div class="score__row">
+                <div class="score__title">Classwork</div>
+                <div class="score__value">70 <span>/ 100</span></div>
+            </div>
+            <div class="score__bar"><div class="score__fill" style="width: 70%"></div></div>
+        </div>
+
+        <div class="score">
+            <div class="score__row">
+                <div class="score__title">Weekly test</div>
+                <div class="score__value">60 <span>/ 100</span></div>
+            </div>
+            <div class="score__bar"><div class="score__fill" style="width: 60%"></div></div>
+        </div>
+
+        <div class="score">
+            <div class="score__row">
+                <div class="score__title">Attendance</div>
+                <div class="score__value">90 <span>/ 100</span></div>
+            </div>
+            <div class="score__bar"><div class="score__fill" style="width: 90%"></div></div>
+        </div>
+
+    </div>
+</section>
 
 {% endblock %}
