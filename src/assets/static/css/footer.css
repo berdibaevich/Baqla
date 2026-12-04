@@ -1,0 +1,40 @@
+body {
+    padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+}
+
+.bottom-nav {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    max-width: 520px;
+    margin: 0 auto;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px;
+    background: #fff;
+    border-radius: 28px;
+    box-shadow: 0 8px 28px rgba(30, 60, 110, .18);
+}
+
+.bottom-nav a {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 8px;
+    border-radius: 20px;
+    color: #6b7280;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.bottom-nav a.active {
+    color: #2f7de1;
+    font-weight: 700;
+    background: rgba(47, 125, 225, .12);
+}
+.bottom-nav a:focus-visible { outline: 2px solid #2f7de1; outline-offset: 2px; }
